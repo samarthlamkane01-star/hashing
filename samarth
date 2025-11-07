@@ -1,0 +1,32 @@
+SIZE = 10
+table = [[] for _ in range(SIZE)]
+
+def h(k): return k % SIZE
+
+def insert(k):
+    i = h(k)
+    if k not in table[i]: table[i].append(k); print(f"Inserted {k}")
+    else: print("Key already exists!")
+
+def search(k):
+    i = h(k)
+    if k in table[i]: print(f"Key {k} found in chain {i}")
+    else: print("Key not found!")
+
+def delete(k):
+    i = h(k)
+    if k in table[i]: table[i].remove(k); print(f"Deleted {k}")
+    else: print("Key not found!")
+
+def display():
+    print("\nHash Table:")
+    for i, chain in enumerate(table): print(f"{i} : {chain}")
+
+while True:
+    ch = int(input("\n1.Insert  2.Search  3.Delete  4.Display  5.Exit\nEnter choice: "))
+    if ch == 1: insert(int(input("Enter key: ")))
+    elif ch == 2: search(int(input("Enter key: ")))
+    elif ch == 3: delete(int(input("Enter key: ")))
+    elif ch == 4: display()
+    elif ch == 5: break
+    else: print("Invalid choice!")
